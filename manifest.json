@@ -1,0 +1,14 @@
+{
+  "name": "Chess Move Ratings",
+  "description": "Shows chess-style move rating icons (brilliant, blunder, trophy...) next to messages. Client side only.",
+  "authors": [
+    {
+      "name": "you"
+    }
+  ],
+  "main": "index.js",
+  "hash": "cfb1400e6946a2cb464f9457dbba3f1042d6f8e1facb35193391c3a69067d834",
+  "vendetta": {
+    "icon": "ic_progress_wheel_24px"
+  }
+}
