@@ -100,12 +100,12 @@
 
   return {
     onLoad() {
-      storage.dms ??= true;
-      storage.servers ??= false;
-      storage.glyphs ??= false;
+      if (storage.dms === undefined) storage.dms = true;
+      if (storage.servers === undefined) storage.servers = false;
+      if (storage.glyphs === undefined) storage.glyphs = false;
 
       const RowManager = findByName("RowManager");
-      unpatch = before(RowManager.prototype, "generate", ([data]) => {
+      unpatch = before("generate", RowManager.prototype, ([data]) => {
         try {
           if (!data || data.rowType !== 1 || !data.message) return;
           const msg = data.message;
@@ -118,7 +118,7 @@
           if (msg.content.length === 0) return;
           if (msg.type !== undefined && msg.type !== 0 && msg.type !== 19) return;
 
-          const channelId = msg.channelId ?? msg.channel_id ?? data.channelId;
+          const channelId = msg.channelId || msg.channel_id || data.channelId;
           const dm = isDM(channelId);
           if (dm && !storage.dms) return;
           if (!dm && !storage.servers) return;
